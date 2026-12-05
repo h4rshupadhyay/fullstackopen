@@ -28,6 +28,10 @@ app.get('/api/persons',(request,response) => {
     response.json(data)
 })
 
+app.get('/info',(request,response) => {
+    response.send(`<p> Phonebook has info for ${data.length} people</p><br>${new Date().toString()}`);
+})
+
 const PORT = 3001;
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
