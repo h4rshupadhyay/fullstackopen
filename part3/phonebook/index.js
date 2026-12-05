@@ -46,6 +46,17 @@ app.delete('/api/persons/:id',(request,response) => {
     persons = persons.filter(x => x.id != id);
 })
 
+app.use(express.json());
+
+app.post('/api/persons',(request,response) => {
+    const id = Math.floor(Math.random() * 10000);
+    const person = request.body;
+    person.id = id;
+    persons = persons.concat(person);
+
+    response.json(person);
+})
+
 app.get('/info',(request,response) => {
     response.send(`<p> Phonebook has info for ${persons.length} people</p><br>${new Date().toString()}`);
 })
