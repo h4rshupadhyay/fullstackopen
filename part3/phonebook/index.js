@@ -52,9 +52,19 @@ app.post('/api/persons',(request,response) => {
     const id = Math.floor(Math.random() * 10000);
     const person = request.body;
     person.id = id;
-    persons = persons.concat(person);
 
-    response.json(person);
+    if(person.number && person.name){
+        if(!(persons.some((x) => x.name === person.name))){
+            persons = persons.concat(person);
+            response.json(person);
+        }
+        else{
+            response.json({"error" : "name must be unique"});
+        }
+    }
+    else {
+        response.json({"error" : "Request must contain both number and name"});
+    }
 })
 
 app.get('/info',(request,response) => {
