@@ -1,7 +1,7 @@
 const express = require('express');
 const app = express();
 
-let data = [
+let persons = [
     { 
       "id": "1",
       "name": "Arto Hellas", 
@@ -25,11 +25,24 @@ let data = [
 ];
 
 app.get('/api/persons',(request,response) => {
-    response.json(data)
+    response.json(persons)
+})
+
+
+
+app.get('/api/persons/:id',(request,response) => {
+    const id = request.params.id;
+    const person = persons.find((x) => x.id === id);
+    if(person){
+        response.json(person);
+    }
+    else {
+        response.status(404).end();
+    }
 })
 
 app.get('/info',(request,response) => {
-    response.send(`<p> Phonebook has info for ${data.length} people</p><br>${new Date().toString()}`);
+    response.send(`<p> Phonebook has info for ${persons.length} people</p><br>${new Date().toString()}`);
 })
 
 const PORT = 3001;
