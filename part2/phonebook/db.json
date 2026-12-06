@@ -4,6 +4,21 @@
       "name": "Harsh Upadhay",
       "number": "1234",
       "id": "9xwiNqmd8pE"
+    },
+    {
+      "name": "Arto Hellas",
+      "number": "12344",
+      "id": "QTS_zp2-21g"
+    },
+    {
+      "name": "Dan Abramov",
+      "number": "12314",
+      "id": "sRdXB0cK3gA"
+    },
+    {
+      "name": "Mary Poppendieck",
+      "number": "39-23-6423122",
+      "id": "35Yh2NKdlKs"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
