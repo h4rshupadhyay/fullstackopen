@@ -76,9 +76,13 @@ app.put('/api/persons/:id',(request,response) => {
     })
     .catch(error => next(error));
 })
+
+
 app.get('/info',(request,response) => {
-    response.send(`<p> Phonebook has info for ${persons.length} people</p><br>${new Date().toString()}`);
-})
+    Person.find({}).then(persons => {
+        response.send(`<p> Phonebook has info for ${persons.length} people</p><br>${new Date().toString()}`);
+    })
+});
 
 const unknownEndpoint = (request,response) => {
     response.status(404).send({error:'unknown endpoint'});
