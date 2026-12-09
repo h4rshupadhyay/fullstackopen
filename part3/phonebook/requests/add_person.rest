@@ -2,6 +2,6 @@ POST http://localhost:3001/api/persons
 Content-Type: application/json
 
 {
-    "name":"William Shakespeare",
-    "number":"123696239"
+    "name":"Dhruv Upadhyay",
+    "number":"8943289423"
 }

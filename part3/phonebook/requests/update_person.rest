@@ -1,0 +1,7 @@
+PUT http://localhost:3001/api/persons/6b194d07d06954c8801b8ffe
+Content-Type: application/json
+
+{
+    "name":"William Shakespeare",
+    "number":"6969643969"
+}
