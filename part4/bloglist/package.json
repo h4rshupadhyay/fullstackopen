@@ -1,0 +1,18 @@
+{
+  "name": "bloglist",
+  "version": "1.0.0",
+  "description": "a blog list application that allows users to save information about interesting blogs they have stumbled across on the internet",
+  "license": "MIT",
+  "author": "Harsh Upadhyay",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node --watch index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.2"
+  }
+}
