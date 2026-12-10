@@ -1,9 +1,9 @@
-POST http://localhost:3003/api/blogs
+POST http://localhost:3001/api/blogs
 Content-Type: application/json
 
 {
-    "title" : "Biohacking lite",
-    "author" : "Andrej Karpathy",
-    "url" : "https://karpathy.github.io/2020/06/11/biohacking-lite/",
-    "likes": 32
+    "title" : "Day in the life of a OpenAI Engineer",
+    "author" : "Harsh Upadhyay",
+    "url" : "https://h4rshupadhyay.github.io/2020/06/11/biohacking-lite/",
+    "likes": 300
 }
