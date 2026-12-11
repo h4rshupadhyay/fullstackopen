@@ -3,11 +3,11 @@ const express = require('express');
 const app = express();
 const Blog = require('./models/blog');
 const blogsRouter = require('./controllers/blogs')
-
+const config = require('./utils/config');
 app.use(express.json());
 app.use('/api/blogs',blogsRouter);
 
-const PORT = process.env.PORT || 3001;
+const PORT = config.PORT || 3001;
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
 });

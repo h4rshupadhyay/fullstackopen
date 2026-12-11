@@ -1,8 +1,9 @@
 //this module is responsible for the mongodb interfacing
 const mongoose = require('mongoose');
+const config = require('../utils/config');
 mongoose.set('strictQuery',false);
 
-const url = process.env.MONGODB_URI;
+const url = config.MONGODB_URI;
 
 console.log('Connecting to',url);
 mongoose.connect(url,{ family:4 })
