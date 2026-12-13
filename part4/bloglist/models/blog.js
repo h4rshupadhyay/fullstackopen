@@ -1,6 +1,7 @@
 //this module is responsible for the mongodb interfacing
 const mongoose = require('mongoose');
 const config = require('../utils/config');
+const logger = require('../utils/logger');
 mongoose.set('strictQuery',false);
 
 const url = config.MONGODB_URI;
@@ -8,10 +9,10 @@ const url = config.MONGODB_URI;
 console.log('Connecting to',url);
 mongoose.connect(url,{ family:4 })
   .then( () => {
-    console.log('Connected to MongoDB');
+    logger.info('Connected to MongoDB');
   })
   .catch( error => {
-    console.log('Error connecting to MongoDB',error.message);
+    logger.info('Error connecting to MongoDB',error.message);
   });
 
 const blogSchema = new mongoose.Schema({

@@ -1,13 +1,7 @@
-require('dotenv').config();
-const express = require('express');
-const app = express();
-const Blog = require('./models/blog');
-const blogsRouter = require('./controllers/blogs')
+const app = require('./app');
 const config = require('./utils/config');
-app.use(express.json());
-app.use('/api/blogs',blogsRouter);
+const logger = require('./utils/logger')
 
-const PORT = config.PORT || 3001;
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
+app.listen(config.PORT, () => {
+    logger.info(`Server running on port ${config.PORT}`)
 });

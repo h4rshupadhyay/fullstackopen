@@ -1,9 +1,9 @@
-POST http://localhost:3001/api/blogs
+POST http://localhost:3002/api/blogs
 Content-Type: application/json
 
 {
-    "title" : "It's my life",
+    "title" : "It's now or never",
     "author" : "Harsh Upadhyay",
-    "url" : "https://h4rshupadhyay.github.io/2025/06/11/biohacking-lite/",
-    "likes": 3055
+    "url" : "https://h4rshupadhyay.github.io/2026/06/11/biohacking-lite/",
+    "likes": 6969
 }

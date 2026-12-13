@@ -6,4 +6,4 @@ const error = (...params) => {
     console.log(...params);
 }
 
-module.export = { info, error };
+module.exports = { info, error };
