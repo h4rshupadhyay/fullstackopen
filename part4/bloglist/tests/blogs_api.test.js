@@ -9,45 +9,60 @@ const helper = require('./testing_helper');
 const api = supertest(app);
 
 beforeEach(async () => {
-    await Blog.deleteMany({});
-    await Blog.insertMany(helper.initialBlogs);
+  await Blog.deleteMany({});
+  await Blog.insertMany(helper.initialBlogs);
 })
 test.only('all blogs are returned as JSON', async () => {
-    const response = await api.
-      get('/api/blogs')
-      .expect(200)
-      .expect('Content-Type',/application\/json/);
+  const response = await api
+  .get('/api/blogs')
+  .expect(200)
+  .expect('Content-Type',/application\/json/);
 
-    assert.strictEqual(response.body.length,helper.initialBlogs.length);
+  assert.strictEqual(response.body.length,helper.initialBlogs.length);
 });
 
 test('unique identifier property of the blog is named id', async () => {
-    const blogs = await helper.blogsInDb();
-    const response = await api.get(`/api/blogs/${blogs[0].id}`);
+  const blogs = await helper.blogsInDb();
+  const response = await api.get(`/api/blogs/${blogs[0].id}`);
 
-    assert.strictEqual(response.body.id,blogs[0].id.toString());
+  assert.strictEqual(response.body.id,blogs[0].id.toString());
 })
 
-test('making an HTTP POST request successfully creates a new blog post', async() => {
-    const Blog = {
-        title : "Goosfraba Bitch",
-        author : "Jack Nicholson",
-        url : "https://jn.com/",
-        likes: 12343
-    };
-    const response = await api.
-      post(`/api/blogs`)
-      .send(Blog)
-      .expect(201);
+test('making an HTTP POST request successfully creates a new blog post', async () => {
+  const Blog = {
+    title : "Goosfraba Bitch",
+    author : "Jack Nicholson",
+    url : "https://jn.com/",
+    likes: 12343
+  };
+  const response = await api
+    .post(`/api/blogs`)
+    .send(Blog)
+    .expect(201);
 
-    const blogsAtEnd = await helper.blogsInDb();
+  const blogsAtEnd = await helper.blogsInDb();
 
-    assert.strictEqual(blogsAtEnd.length, helper.initialBlogs.length +1);
-    assert.strictEqual(Blog.title,response.body.title);
-    assert.strictEqual(Blog.author,response.body.author);
-    assert.strictEqual(Blog.url,response.body.url);
-    assert.strictEqual(Blog.likes,response.body.likes);
+  assert.strictEqual(blogsAtEnd.length, helper.initialBlogs.length +1);
+  assert.strictEqual(Blog.title,response.body.title);
+  assert.strictEqual(Blog.author,response.body.author);
+  assert.strictEqual(Blog.url,response.body.url);
+  assert.strictEqual(Blog.likes,response.body.likes);
 })
+
+test.only('if the likes property is missing from the request, it will default to the value 0', async () => {
+  const Blog = {
+    title : "Testing",
+    author : "Jack Quallis",
+    url : "https://jq.com/",
+  };
+
+  const response = await api
+    .post('/api/blogs')
+    .send(Blog)
+    .expect(201);
+  
+  assert.strictEqual(response.body.likes,0);
+});
 
 after(async () => {
     await mongoose.connection.close();
