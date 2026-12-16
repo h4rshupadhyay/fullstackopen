@@ -81,6 +81,9 @@ test.only('if the title or URL are missing from the request,backend response wit
     .send(Blog2)
     .expect(400);
 
+  const blogsAtEnd = await helper.blogsInDb();
+
+  assert.strictEqual((blogsAtEnd).length,helper.initialBlogs.length);
 })
 
 after(async () => {
