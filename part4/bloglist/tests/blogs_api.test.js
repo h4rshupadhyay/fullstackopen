@@ -12,7 +12,7 @@ beforeEach(async () => {
   await Blog.deleteMany({});
   await Blog.insertMany(helper.initialBlogs);
 })
-test.only('all blogs are returned as JSON', async () => {
+test('all blogs are returned as JSON', async () => {
   const response = await api
   .get('/api/blogs')
   .expect(200)
@@ -49,7 +49,7 @@ test('making an HTTP POST request successfully creates a new blog post', async (
   assert.strictEqual(Blog.likes,response.body.likes);
 })
 
-test.only('if the likes property is missing from the request, it will default to the value 0', async () => {
+test('if the likes property is missing from the request, it will default to the value 0', async () => {
   const Blog = {
     title : "Testing",
     author : "Jack Quallis",
@@ -63,6 +63,25 @@ test.only('if the likes property is missing from the request, it will default to
   
   assert.strictEqual(response.body.likes,0);
 });
+
+test.only('if the title or URL are missing from the request,backend response with 400 Bad Request', async () => {
+  const Blog1 = {
+    author: "jack dorsey",
+    url : "www.json.com",
+  }
+  const Blog2 = {
+    title: "test1",
+    author: "jack henry",
+  }
+  api.post('/api/blogs')
+    .send(Blog1)
+    .expect(400);
+  
+  api.post('/api/blogs')
+    .send(Blog2)
+    .expect(400);
+
+})
 
 after(async () => {
     await mongoose.connection.close();
