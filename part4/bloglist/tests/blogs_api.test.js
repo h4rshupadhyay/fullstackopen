@@ -64,7 +64,7 @@ test('if the likes property is missing from the request, it will default to the 
   assert.strictEqual(response.body.likes,0);
 });
 
-test.only('if the title or URL are missing from the request,backend response with 400 Bad Request', async () => {
+test('if the title or URL are missing from the request,backend response with 400 Bad Request', async () => {
   const Blog1 = {
     author: "jack dorsey",
     url : "www.json.com",
@@ -84,6 +84,35 @@ test.only('if the title or URL are missing from the request,backend response wit
   const blogsAtEnd = await helper.blogsInDb();
 
   assert.strictEqual((blogsAtEnd).length,helper.initialBlogs.length);
+})
+
+test("testing deletion of a blog", async () => {
+  const blogsInStart = await helper.blogsInDb();
+  await api.
+    delete(`/api/blogs/${blogsInStart[0].id}`)
+    .expect(204);
+  const blogsInEnd = await helper.blogsInDb();
+  assert.strictEqual(blogsInStart.length - 1,blogsInEnd.length);
+})
+
+test('updating the information of an individual blog post', async () => {
+  const Blog = {
+    title : "Testing",
+    author : "Jack Quallis",
+    url : "https://jq.com/",
+  };
+  const blogsInStart = await helper.blogsInDb();
+
+  await api.put(`/api/blogs/${blogsInStart[0].id}`)
+    .send(Blog)
+    .expect(204);
+
+  const blogsInEnd = await helper.blogsInDb();
+  
+  const titles = blogsInEnd.map(x => x.title);
+  
+  assert(titles.includes("Testing"));
+  assert.strictEqual(blogsInStart.length,blogsInEnd.length);
 })
 
 after(async () => {
